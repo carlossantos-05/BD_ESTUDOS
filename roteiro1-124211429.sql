@@ -1,0 +1,53 @@
+
+CREATE TABLE AUTOMOVEL(
+    modelo VARCHAR(100),
+    placa VARCHAR(7),
+    nChassi PRIMARY KEY CHAR(17),
+    assegurado BOOLEAN,
+    proprietario CHAR(11),
+    fabricacaoDATA VARCHAR(10)
+)
+
+CREATE TABLE SEGURADO(
+    CPFsegurado PRIMARY KEY CHAR(11),
+    nome VARCHAR(150),
+    nasDATA VARCHAR(10),
+    telefone CHAR(11)
+)
+
+CREATE TABLE SEGURO(
+    CONSTRAINT nChassi FOREIGN KEY (nChassi) REFERENCES AUTOMOVEL (nChassi) PRIMARY KEY,
+    CPFsegurado CHAR(11),
+    valorSeguro NUMERIC,
+    dataInicio CHAR(10),
+    dataVencimento CHAR(10)
+)
+
+CREATE TABLE PERITO(
+    nome VARCHAR(100),
+    cpf CHAR(11)    
+)
+
+CREATE TABLE SINISTRO(
+    CONSTRAINT nChassi FOREIGN KEY (nChassi) REFERENCES AUTOMOVEL (nChassi) PRIMARY KEY,
+    CONSTRAINT CPFsegurado FOREIGN KEY (CPFsegurado) REFERENCES SEGURADO (CPFsegurado),
+    localSINISTRO TEXT,
+    dataHora TIMESTAMP
+)
+
+CREATE TABLE OFICINA(
+    nome VARCHAR(150),
+    enderecço VARCHAR(200)
+)
+
+CREATE TABLE PERICIA(
+    CONSTRAINT nChassi FOREIGN KEY (nChassi) REFERENCES AUTOMOVEL (nChassi) PRIMARY KEY,
+    dataHora TIMESTAMP,
+    local VARCHAR(200),
+    dano TEXT,
+    percaTotal BOOLEAN
+)
+
+CREATE TABLE REPARO (
+    CONSTRAINT nChassi FOREIGN KEY (nChassi) REFERENCES AUTOMOVEL (nChassi) PRIMARY KEY,
+    CONSTRAINT CPFsegurado FOREIGN KEY (CPFsegurado) REFERENCES SEGURADO (CPFsegurado),
